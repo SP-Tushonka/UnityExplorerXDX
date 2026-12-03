@@ -330,7 +330,11 @@ namespace UnityExplorer.UI.Widgets
         {
 #if CPP
             Il2CppStructArray<float> samples = new float[clip.samples * clip.channels];
+#if XDX
+            clip.GetData(samples, 0);
+#else
             AudioClip.GetData(clip, samples, clip.samples, 0);
+#endif
 #else
             float[] samples = new float[clip.samples * clip.channels];
             clip.GetData(samples, 0);

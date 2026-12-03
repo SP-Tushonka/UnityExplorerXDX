@@ -14,7 +14,7 @@
     <!-- MSBuildの.NET8対応に伴って勝手にバージョンにハッシュ値入れられてBepInExのロード不具合が出たため、明示的に無効化しておく -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Optimize>true</Optimize>
-    <Configurations>BIE_Cpp;BIE_Cpp_CoreCLR;BIE_Unity_Cpp_CoreCLR;BIE5_Mono;BIE6_Mono;BIE6_Unity_Mono;ML_Cpp_net6;ML_Cpp_CoreCLR;ML_Cpp_net472;ML_Mono;STANDALONE_Mono;STANDALONE_Cpp;STANDALONE_Cpp_CoreCLR</Configurations>
+    <Configurations>BIE_Cpp;BIE_Cpp_CoreCLR;BIE_Unity_Cpp_CoreCLR;BIE5_Mono;BIE6_Mono;BIE6_Unity_Mono;ML_Cpp_net6;ML_Cpp_CoreCLR;ML_Cpp_net472;ML_Mono;STANDALONE_Mono;STANDALONE_Cpp;STANDALONE_Cpp_CoreCLR;BIE_XDX_Cpp</Configurations>
   </PropertyGroup>
 
 
@@ -30,6 +30,9 @@
     </ItemGroup>
     <ItemGroup Condition="'$(Configuration)'=='BIE6_Mono' or '$(Configuration)'=='BIE6_Unity_Mono' or '$(Configuration)'=='BIE5_Mono' or '$(Configuration)'=='ML_Mono' or '$(Configuration)'=='STANDALONE_Mono'">
       <Exec Command="dotnet build ..\UniverseLib\src\UniverseLib.sln -c Release_Mono" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(Configuration)'=='BIE_XDX_Cpp'">
+      <Exec Command="dotnet build ..\UniverseLib\src\UniverseLib.csproj -c Release_IL2CPP_Interop_XDX &quot;-p:XdxRefs=$(XdxRefs)&quot;" />
     </ItemGroup>
   </Target>
 
@@ -87,6 +90,44 @@
     <DefineConstants>CPP,BIE,BIE6,BIPUNITY,INTEROP</DefineConstants>
     <AssemblyName>UnityExplorer.BIE.Unity.IL2CPP.CoreCLR</AssemblyName>
   </PropertyGroup>
+  <!-- BEPINXDX IL2CPP -->
+  <PropertyGroup Condition="'$(Configuration)'=='BIE_XDX_Cpp'">
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputPath>..\Release\UnityExplorer.BepInXDX.IL2CPP\</OutputPath>
+    <DefineConstants>CPP,BIE,BIE6,BIPUNITY,INTEROP,XDX</DefineConstants>
+    <AssemblyName>UnityExplorer.BepInXDX.IL2CPP</AssemblyName>
+    <XdxRefs Condition="'$(XdxRefs)' == ''">$(MSBuildThisFileDirectory)..\lib\xdx</XdxRefs>
+    <!-- Keeps the game's interop assemblies out of the output and the release zip -->
+    <_FindDependencies>false</_FindDependencies>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Configuration)'=='BIE_XDX_Cpp'">
+    <!-- Nothing references the tests, and they assign corlib fields that are readonly in Unity 6 -->
+    <Compile Remove="Tests\**" />
+    <Reference Include="UniverseLib">
+      <HintPath>..\UniverseLib\Release\UniverseLib.Il2Cpp.Interop.XDX\UniverseLib.BIE.IL2CPP.Interop.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="mcs">
+      <HintPath>..\lib\net6\mcs.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="$(XdxRefs)\BepInEx\core\0Harmony.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\core\BepInEx.Core.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\core\Il2CppInterop.Common.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\core\Microsoft.Extensions.Logging.Abstractions.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\Il2Cppmscorlib.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\Il2CppSystem.Core.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\UnityEngine.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\UnityEngine.AudioModule.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\UnityEngine.CoreModule.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\UnityEngine.PhysicsModule.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\UnityEngine.TextRenderingModule.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\UnityEngine.UI.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\UnityEngine.UIModule.dll" Private="False" />
+    <Reference Include="$(XdxRefs)\BepInEx\interop\UnityEngine.IMGUIModule.dll" Private="False" />
+  </ItemGroup>
   <!-- BEPINEX 6 MONO -->
   <PropertyGroup Condition="'$(Configuration)'=='BIE6_Mono'">
     <TargetFramework>net35</TargetFramework>
@@ -132,7 +173,7 @@
 
   <!-- ~~~~~ NUGET ~~~~~ -->
   <ItemGroup>
-    <PackageReference Include="HarmonyX" Version="2.5.2" IncludeAssets="compile" />
+    <PackageReference Include="HarmonyX" Version="2.5.2" IncludeAssets="compile" Condition="'$(Configuration)'!='BIE_XDX_Cpp'" />
     <PackageReference Include="Samboy063.Tomlet" Version="3.1.3" />
     <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.19.0">
       <PrivateAssets>all</PrivateAssets>

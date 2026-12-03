@@ -22,10 +22,21 @@ jobs:
       - name: Setup dotnet
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '6.x'
+          dotnet-version: '10.x'
+      - name: Fetch BepInXDX references
+        env:
+          MODULE_PACKAGE: ${{ secrets.MODULE_DOMAIN }}
+        run: if ($env:MODULE_PACKAGE) { ./fetch-xdx-refs.ps1 } else { Write-Warning "MODULE_DOMAIN is not set, so the BepInXDX build is skipped" }
       # Run build script
       - name: Build UE
         run: ./build.ps1
+
+      - name: Upload BepInXDX.IL2CPP
+        uses: actions/upload-artifact@v7
+        with:
+          name: UnityExplorer.BepInXDX.IL2CPP
+          path: ./Release/UnityExplorer.BepInXDX.IL2CPP/plugins/
+          if-no-files-found: ignore
 
       #  Upload artifacts
       - name: Upload BepInEx.IL2CPP
