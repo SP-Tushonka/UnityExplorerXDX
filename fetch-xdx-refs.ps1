@@ -1,39 +1,32 @@
-# Extracts BepInEx/core and BepInEx/interop from the client's module package into lib/xdx for the BepInXDX build.
-# Source is a base URL that serves <client version>.7z, a folder holding that file, or the .7z itself.
+# Extracts BepInEx/core from the latest BepInXDX IL2CPP release into lib/xdx for the BepInXDX build.
+# The interop references in lib/xdx/BepInEx/interop are committed because no release ships them.
 param(
-    [string]$Source = $env:MODULE_PACKAGE,
-    [string]$ClientVersion = (Get-Content "$PSScriptRoot/xdx-client-version.txt" -Raw).Trim()
+    [string]$Repository = 'SP-Tushonka/BepInXDX'
 )
 
 $ErrorActionPreference = 'Stop'
 
-if (-not $Source) {
-    throw "No module package source. Pass -Source or set MODULE_PACKAGE."
+# Anonymous API calls share a small rate limit per IP, which CI runners hit
+$headers = @{}
+if ($env:GH_TOKEN) {
+    $headers.Authorization = "Bearer $env:GH_TOKEN"
 }
 
-$sevenZip = Get-Command 7z -ErrorAction SilentlyContinue
-$sevenZip = if ($sevenZip) { $sevenZip.Source } else { Join-Path $env:ProgramFiles "7-Zip/7z.exe" }
-
-if ($Source -match '^https?://') {
-    $archive = Join-Path ([IO.Path]::GetTempPath()) "$ClientVersion.7z"
-    Invoke-WebRequest -Uri "$($Source.TrimEnd('/'))/$ClientVersion.7z" -OutFile $archive
-}
-elseif (Test-Path $Source -PathType Container) {
-    $archive = Join-Path $Source "$ClientVersion.7z"
-}
-else {
-    $archive = $Source
+$release = (Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/$Repository/releases?per_page=1")[0]
+$asset = $release.assets | Where-Object name -like 'BepInXDX-Unity.IL2CPP-win-x64-*.zip' | Select-Object -First 1
+if (-not $asset) {
+    throw "Release $($release.tag_name) has no Unity.IL2CPP win-x64 zip"
 }
 
-if (-not (Test-Path $archive)) {
-    throw "Module package not found at $archive"
-}
+$archive = Join-Path ([IO.Path]::GetTempPath()) $asset.name
+$extracted = Join-Path ([IO.Path]::GetTempPath()) "bepinxdx-$($release.tag_name)"
+Invoke-WebRequest -Headers $headers -Uri $asset.browser_download_url -OutFile $archive
+Remove-Item $extracted -Recurse -Force -ErrorAction SilentlyContinue
+Expand-Archive $archive $extracted
 
-$out = Join-Path $PSScriptRoot "lib/xdx"
+$out = Join-Path $PSScriptRoot "lib/xdx/BepInEx/core"
 Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue
-& $sevenZip x $archive "-o$out" "BepInEx\core\*" "BepInEx\interop\*" -y | Out-Null
-if ($LASTEXITCODE -ne 0) {
-    throw "7-Zip failed with exit code $LASTEXITCODE"
-}
+New-Item $out -ItemType Directory -Force | Out-Null
+Copy-Item (Join-Path $extracted "BepInEx/core/*") $out -Recurse
 
-Write-Host "BepInXDX references for client $ClientVersion extracted to $out"
+Write-Host "BepInXDX core from $($release.tag_name) extracted to $out"

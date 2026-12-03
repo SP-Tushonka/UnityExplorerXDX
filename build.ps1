@@ -145,7 +145,7 @@ Remove-Item $Path/../UnityExplorer.BepInEx.Unity.IL2CPP.CoreCLR.zip -ErrorAction
 compress-archive .\$Path\* $Path/../UnityExplorer.BepInEx.Unity.IL2CPP.CoreCLR.zip
 
 # ----------- BepInXDX IL2CPP -----------
-# Needs lib/xdx from fetch-xdx-refs.ps1
+# Needs lib/xdx/BepInEx/core from fetch-xdx-refs.ps1
 if (Test-Path lib/xdx/BepInEx/core) {
     dotnet build UniverseLib/src/UniverseLib.csproj -c Release_IL2CPP_Interop_XDX
     dotnet build src/UnityExplorer.csproj -c BIE_XDX_Cpp
@@ -166,7 +166,7 @@ if (Test-Path lib/xdx/BepInEx/core) {
     compress-archive .\$Path\plugins $Path/../UnityExplorer.BepInXDX.IL2CPP.zip
 }
 else {
-    Write-Warning "Skipping the BepInXDX build because lib/xdx is missing. Run fetch-xdx-refs.ps1 first."
+    Write-Warning "Skipping the BepInXDX build because lib/xdx/BepInEx/core is missing. Run fetch-xdx-refs.ps1 first."
 }
 
 # ----------- BepInEx 5 Mono -----------

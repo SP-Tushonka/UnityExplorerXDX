@@ -25,7 +25,7 @@ jobs:
 
       - name: Fetch BepInXDX references
         env:
-          MODULE_PACKAGE: ${{ secrets.MODULE_DOMAIN }}
+          GH_TOKEN: ${{ github.token }}
         run: ./fetch-xdx-refs.ps1
 
       - name: Build UE
