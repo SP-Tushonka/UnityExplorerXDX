@@ -354,4 +354,4 @@ MigrationBackup/
 
 /UnityEditorPackage/Runtime/UniverseLib.Mono.dll
 /UnityEditorPackage/Runtime/UnityExplorer.STANDALONE.Mono.dll
-/lib/xdx/
+/lib/xdx/BepInEx/core/
