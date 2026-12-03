@@ -99,7 +99,7 @@ namespace UnityExplorer.UI.Panels
         private static void OpenLogFile()
         {
             if (File.Exists(CurrentStreamPath))
-                Process.Start(CurrentStreamPath);
+                Process.Start(new ProcessStartInfo(CurrentStreamPath) { UseShellExecute = true });
         }
 
         // Cell pool
