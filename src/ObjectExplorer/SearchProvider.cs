@@ -38,6 +38,17 @@ public static class SearchProvider
         };
     }
 
+    private static bool IsTypeOrSubclassByName(Type type, string fullName)
+    {
+        while (type != null)
+        {
+            if (type.FullName == fullName)
+                return true;
+            type = type.BaseType;
+        }
+        return false;
+    }
+
     internal static List<object> UnityObjectSearch(string input, string customTypeInput, ChildFilter childFilter, SceneFilter sceneFilter)
     {
         List<object> results = new();
@@ -56,10 +67,13 @@ public static class SearchProvider
                 ExplorerCore.LogWarning($"Could not find any type by name '{customTypeInput}'!");
         }
 
+        // Searching EFT by the typed FindObjectsOfTypeAll misses objects. Scan every object and compare type names instead.
+        string searchTypeName = searchType?.FullName;
+
         if (searchType == null)
             searchType = typeof(UnityEngine.Object);
 
-        UnityEngine.Object[] allObjects = RuntimeHelper.FindObjectsOfTypeAll(searchType);
+        UnityEngine.Object[] allObjects = RuntimeHelper.FindObjectsOfTypeAll(typeof(UnityEngine.Object));
 
         // perform filter comparers
 
@@ -77,6 +91,9 @@ public static class SearchProvider
 
             GameObject go = null;
             Type type = obj.GetActualType();
+
+            if (searchTypeName != null && !IsTypeOrSubclassByName(type, searchTypeName))
+                continue;
 
             if (type == typeof(GameObject))
                 go = obj.TryCast<GameObject>();
