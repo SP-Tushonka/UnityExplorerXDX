@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v6
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - name: Setup dotnet
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.x'
+
+      - name: Fetch BepInXDX references
+        env:
+          MODULE_PACKAGE: ${{ secrets.MODULE_DOMAIN }}
+        run: ./fetch-xdx-refs.ps1
+
+      - name: Build UE
+        run: |
+          # Without this a failed dotnet build or ILRepack call does not stop the script
+          $PSNativeCommandUseErrorActionPreference = $true
+          ./build.ps1
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          previous=$(git describe --tags --abbrev=0 "$tag^" 2>/dev/null || true)
+          range="${previous:+$previous..}$tag"
+          {
+            echo "Built from \`$(git rev-parse --short HEAD)\`."
+            echo
+            git --no-pager log --no-merges --max-count=100 --pretty="format:- (\`%h\`) %s" "$range"
+          } > notes.md
+          gh release create "$tag" Release/*.zip \
+            --verify-tag \
+            --title "UnityExplorerXDX $tag" \
+            --notes-file notes.md
