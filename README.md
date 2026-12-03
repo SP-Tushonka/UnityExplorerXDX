@@ -1,6 +1,11 @@
+> [!WARNING]
+> This fork was developed with AI assistance. The changes in it were reviewed and tested
+
 <p align="center">
   <img align="center" src="img/icon.png">
 </p>
+
+# UnityExplorerXDX
 
 <p align="center">
   🔍 An in-game UI for exploring, debugging and modifying Unity games.
@@ -10,41 +15,46 @@
 </p>
 <p align="center">
   ✨ Powered by <a href="https://github.com/yukieiji/UniverseLib">UniverseLib</a><br>
-  🛠️ This is fork of <a href="https://github.com/sinai-dev/UnityExplorer">UnityExplorer</a> maintained by yukieiji<br>
 </p>
 
-## Changes from original 
+## Who made what
+
+| Project | By | Role |
+| ------- | -- | ---- |
+| [UnityExplorer](https://github.com/sinai-dev/UnityExplorer) and [UniverseLib](https://github.com/sinai-dev/UniverseLib) | [Sinai](https://github.com/sinai-dev) | Original authors. Both projects are archived |
+| [UnityExplorer](https://github.com/yukieiji/UnityExplorer) and [UniverseLib](https://github.com/yukieiji/UniverseLib) | [yukieiji](https://github.com/yukieiji) | Maintained forks that this fork is based on |
+| UnityExplorerXDX and [UniverseLibXDX](https://github.com/SP-Tushonka/UniverseLibXDX/tree/xdx) | [SP-Tushonka](https://github.com/SP-Tushonka) | This fork. It adds the changes listed below on top of yukieiji's UnityExplorer and UniverseLib |
+
+## Changes in this fork
+
+- Object Search finds Unity objects by scanning every object and comparing type names, so game types in Escape from Tarkov (SPT) are found. Searching for a class also returns its subclasses.
+- A [BepInXDX](https://github.com/SP-Tushonka/BepInXDX) IL2CPP build ([DL](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.BepInXDX.IL2CPP.zip)) for Unity 6 games running BepInXDX, such as SPT 5. It targets .NET 10 and the Il2CppInterop fork, and calls engine methods through the generated interop instead of raw icalls.
+
+Report problems with this fork on its [issue tracker](https://github.com/SP-Tushonka/UnityExplorerXDX/issues). Problems that also happen in yukieiji's build belong [upstream](https://github.com/yukieiji/UnityExplorer/issues).
+
+## Changes in yukieiji's fork
+
 - Bug fixes due to continued development
-  - Il2CPP and Mono support for BepInEx 6.x be.647+([DL:Il2CPP](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx.Unity.IL2CPP.CoreCLR.zip)/[DL:Mono](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx6.Unity.Mono.zip))
-  - Compatible with MelonLoader 0.6.x(OpenBeta) or later([DL](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.CoreCLR.zip))
+  - Il2CPP and Mono support for BepInEx 6.x be.647+
+  - Compatible with MelonLoader 0.6.x(OpenBeta) or later
   - and etc..
-- Some new featuree
+- Some new features
 - Stabilize overall performance by adjusting project settings, etc.
 
-If there are any bugs or features you want, please create a [ticket](https://github.com/yukieiji/UnityExplorer/issues/new/choose)!
+# Releases  [![](https://img.shields.io/github/downloads/SP-Tushonka/UnityExplorerXDX/total.svg)](../../releases)
 
-### Comparison with other forks
-- New features while keeping high compatibility
-- stability
+[![](https://img.shields.io/github/release/SP-Tushonka/UnityExplorerXDX.svg?label=version)](../../releases/latest) [![](https://img.shields.io/github/actions/workflow/status/SP-Tushonka/UnityExplorerXDX/dotnet.yml?label=build)](https://github.com/SP-Tushonka/UnityExplorerXDX/actions) [![](https://img.shields.io/github/downloads/SP-Tushonka/UnityExplorerXDX/latest/total.svg)](../../releases/latest)
 
-# Releases  [![](https://img.shields.io/github/downloads/yukieiji/UnityExplorer/total.svg)](../../releases)
-
-[![](https://img.shields.io/github/release/yukieiji/UnityExplorer.svg?label=version)](../../releases/latest) [![](https://img.shields.io/github/workflow/status/yukieiji/UnityExplorer/Build%20UnityExplorer)](https://github.com/yukieiji/UnityExplorer/actions) [![](https://img.shields.io/github/downloads/yukieiji/UnityExplorer/latest/total.svg)](../../releases/latest)
-
-
-## Release schedule
-
-Releases will be posted at most once per week, generally on weekends. 
-
-Nightly builds can be found [here](https://github.com/yukieiji/UnityExplorer/actions).
+Releases are published from version tags. Builds of every push to `master` can be found [here](https://github.com/SP-Tushonka/UnityExplorerXDX/actions/workflows/dotnet.yml).
 
 ## BepInEx
 
 | Release | IL2CPP(Il2CppInterop) | IL2CPP(Unhollower) | Mono |
 | ------- | ------ |  ------ | ---- |
-| BIE 6.X be.647+ or BIE 6.0-pre.2+ | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx.Unity.IL2CPP.CoreCLR.zip) | ✖️ n/a | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx6.Unity.Mono.zip) |
-| BIE 6.X be.472 to be.577 or BIE 6.0-pre.1(**NOT pre.2**) | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx.IL2CPP.CoreCLR.zip) | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx.IL2CPP.zip)  | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx6.Mono.zip) |
-| BIE 5.X | ✖️ n/a |  ✖️ n/a |  ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.BepInEx5.Mono.zip) |
+| BIE 6.X be.647+ or BIE 6.0-pre.2+ | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.BepInEx.Unity.IL2CPP.CoreCLR.zip) | ✖️ n/a | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.BepInEx6.Unity.Mono.zip) |
+| BIE 6.X be.472 to be.577 or BIE 6.0-pre.1(**NOT pre.2**) | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.BepInEx.IL2CPP.CoreCLR.zip) | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.BepInEx.IL2CPP.zip)  | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.BepInEx6.Mono.zip) |
+| BIE 5.X | ✖️ n/a |  ✖️ n/a |  ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.BepInEx5.Mono.zip) |
+| BepInXDX | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.BepInXDX.IL2CPP.zip) | ✖️ n/a | ✖️ n/a |
 
 1. Unzip the release file into a folder
 2. Take the `plugins/sinai-dev-UnityExplorer` folder and place it in `BepInEx/plugins/`
@@ -55,9 +65,9 @@ Nightly builds can be found [here](https://github.com/yukieiji/UnityExplorer/act
 
 | Release | IL2CPP | Mono |
 | ------- | ------ | ---- |
-| ML 0.6+  | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.CoreCLR.zip) | ✖️ |
-| ML 0.6(**ONLY 0.6 ALPHA BUILD, NOT BETA**)  | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.net6preview.zip) | ✖️ |
-| ML 0.5  | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.zip) | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.MelonLoader.Mono.zip) | 
+| ML 0.6+  | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.CoreCLR.zip) | ✖️ |
+| ML 0.6(**ONLY 0.6 ALPHA BUILD, NOT BETA**)  | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.net6preview.zip) | ✖️ |
+| ML 0.5  | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.MelonLoader.IL2CPP.zip) | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.MelonLoader.Mono.zip) | 
 
 1. Unzip the release file into a folder
 2. Copy the DLL inside the `Mods` folder into your MelonLoader `Mods` folder
@@ -67,11 +77,11 @@ Nightly builds can be found [here](https://github.com/yukieiji/UnityExplorer/act
 
 | Il2CppInterop | Unhollower | Mono |
 | ------ | ------ | ---- |
-| ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.Standalone.IL2CPP.CoreCLR.zip)| ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.Standalone.IL2CPP.zip) | ✅ [link](https://github.com/yukieiji/UnityExplorer/releases/latest/download/UnityExplorer.Standalone.Mono.zip) | 
+| ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.Standalone.IL2CPP.CoreCLR.zip)| ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.Standalone.IL2CPP.zip) | ✅ [link](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.Standalone.Mono.zip) | 
 
 The standalone release can be used with any injector or loader of your choice, but it requires you to load the dependencies manually.
 
-1. Ensure the required libs are loaded - UniverseLib, HarmonyX and MonoMod. Take them from the [`UnityExplorer.Editor`](https://github.com/sinai-dev/UnityExplorer/releases/latest/download/UnityExplorer.Editor.zip) release if you need them.
+1. Ensure the required libs are loaded - UniverseLib, HarmonyX and MonoMod. Take them from the [`UnityExplorer.Editor`](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.Editor.zip) release if you need them.
 2. For IL2CPP, load Il2CppAssemblyUnhollower and start an [Il2CppAssemblyUnhollower runtime](https://github.com/knah/Il2CppAssemblyUnhollower#required-external-setup)
 2. Load the UnityExplorer DLL
 3. Create an instance of Unity Explorer with `UnityExplorer.ExplorerStandalone.CreateInstance();`
@@ -79,7 +89,7 @@ The standalone release can be used with any injector or loader of your choice, b
 
 ## Unity Editor
 
-1. Download the [`UnityExplorer.Editor`](https://github.com/sinai-dev/UnityExplorer/releases/latest/download/UnityExplorer.Editor.zip) release.
+1. Download the [`UnityExplorer.Editor`](https://github.com/SP-Tushonka/UnityExplorerXDX/releases/latest/download/UnityExplorer.Editor.zip) release.
 2. Install the package, either by using the Package Manager and importing the `package.json` file, or by manually dragging the folder into your `Assets` folder.
 3. Drag the `Runtime/UnityExplorer` prefab into your scene, or create a GameObject and add the `Explorer Editor Behaviour` script to it.
 
@@ -98,7 +108,7 @@ Try adjusting the following settings and see if it fixes your issues:
 * `Disable_Setup_Force_ReLoad_ManagedAssemblies` - if Mono game fails to resolve assembly dependencies at startup, try setting this to `true`(detail : yukieiji/UniverseLib#4).
 * `Bypass_UniverseLib_ICall` - If you have errors when inspecting Sprites or similar objects in some games, try setting this to `true`.
 
-If these fixes do not work, please create an issue in this repo and I'll do my best to look into it.
+If these fixes do not work, please create an issue in this repo.
 
 # Features
 
@@ -193,6 +203,9 @@ The inspector is used to see detailed information on objects of any type and man
 1. Run the `build.ps1` powershell script to build UnityExplorer. Releases are found in the `Release` folder.
 
 Building individual configurations from your IDE is fine, though note that the intial build process builds into `Release/<version>/...` instead of the subfolders that the powershell script uses. Batch building is not currently supported with the project.
+
+2. The BepInXDX build compiles against `BepInEx/core` and `BepInEx/interop` from the SPT client's module package. Run `fetch-xdx-refs.ps1 -Source <url, folder or .7z>` before `build.ps1`, or set `MODULE_PACKAGE`. The client version is in `xdx-client-version.txt`. Without these references `build.ps1` skips that build.
+3. To publish a release, push a tag that starts with `v`, for example `v4.13.6-xdx.1`. The Release workflow runs `build.ps1` and attaches every zip to a GitHub release named after the tag. It needs the `MODULE_DOMAIN` secret, the same module package host Bento uses.
 
 # Acknowledgments
 
