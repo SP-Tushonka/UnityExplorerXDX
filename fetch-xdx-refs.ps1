@@ -12,7 +12,9 @@ if ($env:GH_TOKEN) {
     $headers.Authorization = "Bearer $env:GH_TOKEN"
 }
 
-$release = (Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/$Repository/releases?per_page=1")[0]
+# Nightlies built from the same commit share created_at, which is what the API sorts by
+$releases = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/$Repository/releases?per_page=20"
+$release = $releases | Sort-Object { [DateTime]$_.published_at } -Descending | Select-Object -First 1
 $asset = $release.assets | Where-Object name -like 'BepInXDX-Unity.IL2CPP-win-x64-*.zip' | Select-Object -First 1
 if (-not $asset) {
     throw "Release $($release.tag_name) has no Unity.IL2CPP win-x64 zip"
